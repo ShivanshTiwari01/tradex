@@ -1,0 +1,29 @@
+{
+  "name": "tradex",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "check-types": "turbo run check-types",
+    "dev:backend": "pnpm --filter backend run start:dev",
+    "dev:gateway": "go run ./services/api-gateway/cmd/gateway",
+    "dev:engine": "go run ./services/exchange-engine/cmd/engine",
+    "build:gateway": "go build -o ./bin/api-gateway ./services/api-gateway/cmd/gateway",
+    "build:engine": "go build -o ./bin/exchange-engine ./services/exchange-engine/cmd/engine",
+    "test:gateway": "go test ./services/api-gateway/...",
+    "test:engine": "go test ./services/exchange-engine/...",
+    "vet:gateway": "go vet ./services/api-gateway/...",
+    "vet:engine": "go vet ./services/exchange-engine/..."
+  },
+  "devDependencies": {
+    "prettier": "3.9.6",
+    "turbo": "^2.11.13",
+    "typescript": "7.0.2"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  }
+}
