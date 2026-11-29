@@ -1,3 +1,25 @@
+# Tradex coding rules
+
+## Architecture and reuse
+
+1. Follow the repository's existing architecture and coding patterns first. Read [ARCHITECTURE.md](ARCHITECTURE.md) and inspect comparable code in the affected workspace before making changes.
+2. Avoid duplicate code. Reuse existing functions, components, and types. When a new implementation has multiple consumers, extract the shared behavior at the narrowest scope that serves them.
+3. Keep app- and service-specific code in its owning workspace. Put code shared across workspaces in an appropriate shared package and declare the dependency in each consumer.
+4. Use clear names, focused functions and components, and explicit error handling. Avoid speculative abstractions and dependencies that duplicate existing capabilities.
+5. Keep changes focused and preserve existing behavior unless the task calls for a change. Run the checks relevant to the affected workspace.
+
+## TypeScript
+
+- Do not use `any` or `unknown` in TypeScript types, generic arguments, or assertions. Enable or preserve strict type checking.
+- Define or reuse precise types for domain models, component props, and API inputs and outputs. Use inference for straightforward local values and explicit contracts at public boundaries.
+- Validate external data at runtime and narrow values with validation or type guards. Use discriminated unions where behavior depends on a finite set of states, and handle optional values explicitly.
+- Do not bypass the type checker with unchecked assertions, double casts, non-null assertions used to silence errors, or TypeScript suppression directives. Fix the underlying type or control flow.
+
+## Code comments
+
+- Comment only when the code is genuinely difficult to understand. Explain the reason for a constraint, invariant, or non-obvious decision when the code alone cannot convey it.
+- Do not add comments that restate basic operations, describe how the code used to work, or speculate about future changes. Use clear names and structure for ordinary logic.
+
 <!-- BEGIN:turborepo-agent-rules -->
 
 # This is NOT the Turborepo you know
